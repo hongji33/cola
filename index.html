@@ -118,10 +118,9 @@ th{font-size:15px;color:var(--soft)}
 .mat span{font-size:15px;color:var(--soft)}
 .mat em{font-style:normal;display:inline-block;font-size:13px;font-weight:700;color:var(--g);margin-top:4px}
 /* QR */
-.qrbox{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:18px;align-items:center}
+.qrbig{display:grid;gap:12px;justify-items:center}.qrbig .qr{width:min(100%,46vh)}.qrbig .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.slide h2.tight{margin-bottom:12px}
 .qr{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;line-height:0}
 .qr svg{width:100%;height:auto;display:block}
-.qrbox .acts{display:grid;gap:10px;justify-items:start}
 .appqr{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 36px}
 .appqr>div{background:var(--paper);border-radius:20px;padding:20px 24px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center}
 .appqr h3{font-size:30px;margin-bottom:8px}.appqr p{margin:0 0 6px}.appqr a{color:inherit;font-weight:700;overflow-wrap:anywhere}
@@ -139,6 +138,7 @@ th{font-size:15px;color:var(--soft)}
 .ck label:has(input:checked){opacity:.55;text-decoration:line-through}
 .bar{height:12px;border-radius:99px;background:var(--foil);overflow:hidden;margin:14px 0 6px}
 .bar i{display:block;height:100%;background:var(--g);transition:width .3s}
+.ck.one{grid-template-columns:minmax(0,1fr)}.ck.one label{font-size:clamp(19px,1.8vw,25px);padding:14px 18px;gap:14px;align-items:center;line-height:1.45}.ck.one input{width:28px;height:28px;margin:0}.ck .no{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center}
 /* 퀴즈 */
 .qz{display:grid;gap:16px}
 .q{background:var(--bg);border-radius:16px;padding:16px 18px}
@@ -185,7 +185,7 @@ body.full .stage{min-height:100vh}
  .grid,.mat,.ck,.ladder,.two,.pair,.steps.duo,.tl,.cover,.hero,.homeinfo{grid-template-columns:minmax(0,1fr)}
  .grid{--n:1!important}
 }
-@media(max-width:600px){.qrbox,.appqr>div{grid-template-columns:minmax(0,1fr)}.qrbox .qr,.appqr .qr{max-width:240px}.opts,.picks{grid-template-columns:minmax(0,1fr)}.prompt{grid-template-columns:minmax(0,1fr)}.nav button{padding:8px 16px}.top .brand{font-size:17px}}
+@media(max-width:600px){.appqr>div{grid-template-columns:minmax(0,1fr)}.appqr .qr{max-width:240px}.opts,.picks{grid-template-columns:minmax(0,1fr)}.prompt{grid-template-columns:minmax(0,1fr)}.nav button{padding:8px 16px}.top .brand{font-size:17px}}
 </style>
 </head>
 <body>
@@ -273,7 +273,7 @@ function build(){
   {q:'식용유와 물티슈로 문지르니 그림이 사라졌어요. 어떻게 된 걸까요?',o:['실패했으니 처음부터 다시 그린다','정상이다. 그림 자리에 기름이 남아 잉크를 받는다','콜라를 더 붓는다','잉크를 아주 많이 바른다'],a:1,e:'놀라지 마세요! 눈에는 안 보여도 그림 자리에 기름이 스며 있어요.'},
   {q:'롤러로 잉크를 바르기 직전, 판은 어떤 상태여야 할까요?',o:['바짝 말라 있어야 한다','물에 젖어 촉촉해야 한다','콜라가 묻어 있어야 한다','식용유가 흥건해야 한다'],a:1,e:'판이 마르면 전체가 까맣게 찍혀요. 물티슈로 매번 촉촉하게!'},
   {q:'잉크를 덜고 펴는 방법으로 알맞은 것은?',o:['손가락으로 떠서 종이 위에 편다','나무젓가락으로 콩알만큼 떠서 잉크판 유리 위에서 롤러로 얇게 편다','잉크통에 롤러를 바로 담근다','물을 섞어 붓으로 바른다'],a:1,e:'잉크판 유리 위에서 가로·세로로 굴려 사각사각 소리가 나면 딱 좋아요.'},
-  {q:'롤러와 잉크판에 묻은 유성 잉크는 무엇으로 먼저 닦을까요?',o:['물','식용유 묻힌 휴지','콜라','마른 손'],a:1,e:'유성 잉크는 기름으로 녹여 닦고, 물티슈로 마무리해요.'}];
+  {q:'롤러와 잉크판에 묻은 유성 잉크는 무엇으로 먼저 닦을까요?',o:['물','식용유 묻힌 신문지','콜라','마른 손'],a:1,e:'유성 잉크는 기름으로 녹여 닦고, 물티슈로 마무리해요.'}];
 
  const T2=`
   
@@ -299,12 +299,10 @@ function build(){
 
  const tpl2=`작품 제목: \n내가 본 사회의 모습: \n내가 바라는 사회: \n상징의 의미: \n어려웠던 점과 해결한 방법: `,
   tpl3=`작품 제목: \n나의 진로: \n나의 약속(사회에 기여하는 모습): \n상징의 의미: \n어려웠던 점과 해결한 방법: `;
- const tpl12=`나의 주제: \n뉴스와 일상에서 조사한 것: \n내가 살아갈 사회는 (        ) 사회이다. \n상징 아이디어와 뜻: `,
-  tpl13=`나의 주제(진로): \n조사한 것: \n나의 약속: 나는 (    )이(가) 되어 (    )을(를) 위해 (    )하겠습니다. \n상징 아이디어와 뜻: `;
- const padBox=(p,gk,tpl)=>{const id='p'+p+gk,u=URLS[id],nm=`${p}차시 ${G[gk].gr} 패들렛`;return `<div class="qrbox"><a class="qr" href="${u}" target="_blank" rel="noopener" aria-label="${nm} 열기">${QR[id]}</a><div class="acts"><b>QR을 찍거나 버튼을 눌러요</b><a class="btn" href="${u}" target="_blank" rel="noopener">${nm} 열기</a><button class="cp" data-copy="${esc(tpl)}" type="button">글 틀 복사</button></div></div><pre class="tpl" style="margin:0">${esc(tpl)}</pre>`};
+ const padBox=(p,gk,tpl)=>{const id='p'+p+gk,u=URLS[id],nm=`${p}기 ${G[gk].gr} 패들렛`;return `<div class="qrbig"><a class="qr" href="${u}" target="_blank" rel="noopener" aria-label="${nm} 열기">${QR[id]}</a><div class="acts"><a class="btn" href="${u}" target="_blank" rel="noopener">${nm} 열기</a><button class="cp" data-copy="${esc(tpl)}" type="button">글 틀 복사</button></div></div>`};
  const ask=a=>a.map(q=>`<p class="ask">${q}</p>`).join('');
  const goal=g=>`<h3 class="t">${g.q}</h3><ul class="goal">${g.goals.map(x=>`<li>${x}</li>`).join('')}</ul>`;
- const cks=['작품에 번호·이름 쓰고 건조대(신문지 위)에 올리기','잉크판 유리 위에 남은 잉크는 나무젓가락으로 걷어 신문지에 버리기','롤러: 식용유 휴지로 잉크 녹여 닦기 → 물티슈로 마무리 → 세워 두기','잉크판: 유리를 식용유 휴지 → 물티슈로 닦고, 평평한 곳에 두어 말리기 (떨어뜨리지 않게 두 손으로!)','교실 앞 트레이의 콜라는 개수대에 물과 함께 버리고, 트레이를 헹궈 엎어 두기','잉크 묻은 호일 판은 일반 쓰레기로','손: 식용유로 먼저 문지른 뒤 비누로 씻기','책상·의자·바닥을 물티슈로 닦기 (끈적임 확인)','모둠 바구니 확인: 롤러 1 · 잉크판 1 · 나무젓가락 · 식용유','크롬북은 충전함에 번호대로 꽂기'];
+ const cks=["그림은 아래쪽에 학번과 이름을 쓰고 가져갑니다.", "롤러와 잉크판은 기름을 묻혀 신문지로 닦고, 물티슈로 한 번 더 닦아 줍니다.", "쓰레기는 가운데 쓰레기 박스에 담아 줍니다.", "책상 위 신문지가 더러울 경우 접어서 버립니다.", "의자나 책상 등 잉크가 묻은 곳은 깨끗하게 닦아 줍니다.", "마지막 정리 후 잉크판과 롤러 2개는 책상 가운데에 둡니다."];
 
  return [
  {p:1,n:'오늘의 목표와 흐름',m:'',h:`<h2>오늘 우리는<small>2·3학년이 함께 두 시간 동안 생각하고, 새기고, 찍고, 나눠요.</small></h2>
@@ -333,9 +331,6 @@ function build(){
   <li><span><b>유성펜(유성재료)으로 진하게 그리기</b>내 자리에서 굵은 유성펜으로 호일에 바로 그려요. 세게 누르면 찢어지니 살살, 여러 번 덧칠해 진하게!</span></li>
   <li><span><b>평평하게 보관하기</b>구겨지지 않게 신문지 사이에 평평하게 끼워 둬요. 2차시에 콜라로 새겨요.</span></li></ol>
   <div class="note">그릴 때는 손 밑에 <b>깨끗한 종이</b>를 한 장 깔아요. 손바닥과 손날 자국도 막을 수 있어요.</div>`},
- {p:1,n:'1차시 패들렛 공유',m:'',h:`<h2>1차시 패들렛에 생각 공유하기<small>내 학년 패들렛에 주제와 스케치를 올려요.</small></h2>
-  <div class="grid" style="margin-bottom:18px"><div class="card"><h3>① 사진 찍기</h3><p>학습지의 아이디어 스케치가 잘 보이게 찍어요.</p></div><div class="card"><h3>② 글 쓰기</h3><p>내 학년의 글 틀을 복사해서 채워요.</p></div><div class="card"><h3>③ 서로 응원하기</h3><p>친구의 아이디어에 댓글로 응원을 남겨요.</p></div></div>
-  ${pair(padBox(1,'g2',tpl12),padBox(1,'g3',tpl13),G.g2.title,G.g3.title)}`},
  {p:1,n:'형성평가 퀴즈 1',m:'5분',h:`<h2>형성평가 퀴즈 1<small>원리와 상징 구상, 잘 이해했나요?</small></h2>${quiz(k+'1',QZ[k+'1'])}`},
  {p:2,n:'재료와 도구',m:'5분',h:`<h2>재료와 도구<small>2학년·3학년이 함께 쓰는 재료예요. 아껴 쓰고, 제자리에!</small></h2>
   <div class="mat">
@@ -404,13 +399,13 @@ function build(){
   <tr><td>손자국이 찍혀요</td><td>덜 반짝이는 면을 손으로 만져 지문의 기름이 묻었어요</td><td>그 자국도 작품의 흔적! 다음 판은 가장자리만 잡아요</td></tr>
   <tr><td>호일이 찢어졌어요</td><td>유성펜이나 롤러를 세게 눌렀어요</td><td>찢어진 곳은 피해서 찍고, 유성펜과 롤러는 가볍게 여러 번</td></tr>
   <tr><td>그림이 두 겹으로 번져요</td><td>문지르는 동안 종이가 움직였어요</td><td>2인 1조로, 한 명은 종이를 꼭 잡고 한 명이 문질러요</td></tr></tbody></table>`},
- {p:2,n:'2차시 패들렛 공유',m:'7분',h:`<h2>2차시 패들렛에 작품 공유하기<small>손을 깨끗이 씻은 뒤 크롬북을 열어요.</small></h2>
-  <div class="grid" style="margin-bottom:18px"><div class="card"><h3>① 사진 찍기</h3><p>밝은 곳에서 그림자 없이, 작품을 정면에서 찍어요.</p></div><div class="card"><h3>② 글 쓰기</h3><p>내 학년의 글 틀을 복사해서 채워요.</p></div><div class="card"><h3>③ 친구 작품 감상</h3><p>작품 2개에 댓글: 칭찬 하나 + 궁금한 점 하나. 다른 학년 작품도 봐요!</p></div></div>
-  ${pair(padBox(2,'g2',tpl2),padBox(2,'g3',tpl3),G.g2.title,G.g3.title)}
+ {p:2,n:'1기 패들렛 공유',m:'7분',h:`<h2 class="tight">1기 패들렛<small>1기 학생은 내 학년 QR을 찍어, 작품 사진과 글을 올려요. 친구 작품 2개에 댓글도 남겨요!</small></h2>${pair(padBox(1,'g2',tpl2),padBox(1,'g3',tpl3),G.g2.title,G.g3.title)}
   `},
- {p:2,n:'뒷정리',m:'7분',h:`<h2>뒷정리 체크리스트<small>모둠이 함께 하나씩 체크해요. 2·3학년이 함께 쓴 미술실, 함께 정리해요!</small></h2>
+ {p:2,n:'2기 패들렛 공유',m:'7분',h:`<h2 class="tight">2기 패들렛<small>2기 학생은 내 학년 QR을 찍어, 작품 사진과 글을 올려요. 친구 작품 2개에 댓글도 남겨요!</small></h2>${pair(padBox(2,'g2',tpl2),padBox(2,'g3',tpl3),G.g2.title,G.g3.title)}
+  `},
+ {p:2,n:'뒷정리',m:'7분',h:`<h2>뒷정리 순서<small>1번부터 차례대로, 모둠이 함께 하나씩 체크해요. 2·3학년이 함께 쓴 미술실, 함께 정리해요!</small></h2>
   <div class="bar"><i id="ckbar" style="width:0"></i></div><p id="cktx" class="ex" style="margin:0 0 12px">0 / ${cks.length} 완료</p>
-  <div class="ck" data-ck="${k}">${cks.map((c,i)=>`<label><input type="checkbox" data-i="${i}" ${(st.ck[k]||[])[i]?'checked':''}><span>${c}</span></label>`).join('')}</div>`},
+  <div class="ck one" data-ck="${k}">${cks.map((c,i)=>`<label><input type="checkbox" data-i="${i}" ${(st.ck[k]||[])[i]?'checked':''}><b class="no">${i+1}</b><span>${c}</span></label>`).join('')}</div>`},
  {p:2,n:'형성평가 퀴즈 2',m:'',h:`<h2>형성평가 퀴즈 2<small>찍는 과정과 뒷정리, 기억나나요?</small></h2>${quiz(k+'2',QZ[k+'2'])}`},
  {p:2,n:'마무리 성찰',m:'3분',h:`<h2>마무리 성찰<small>내 판화가 말하고 싶은 것을 한 번 더 생각해요.</small></h2>
   ${pair(ask(['내 작품 속 상징은 어떤 사회를 바라고 있나요?','친구 작품 중 가장 공감한 사회의 모습은?','내가 살아갈 사회를 위해 오늘부터 할 수 있는 작은 일은?']),ask(['내 작품 속 상징은 어떤 약속을 담고 있나요?','친구의 약속 중 가장 멋졌던 것은?','그 약속을 위해 지금 할 수 있는 작은 행동 하나는?']),G.g2.q,G.g3.q)}
