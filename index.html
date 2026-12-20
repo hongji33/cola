@@ -210,13 +210,13 @@ const heroSVG=`<svg viewBox="0 0 500 400" role="img" aria-label="은박 판 위�
 <path d="M60 40c0 0-22 30-22 46a22 22 0 0044 0c0-16-22-46-22-46z" fill="url(#cl)"/><circle cx="52" cy="84" r="5" fill="#fff6"/>
 </svg>`;
 const princSVG=`<svg viewBox="0 0 640 300" role="img" aria-label="콜라 판화 원리 단면도">
-<text x="16" y="26" font-size="17" font-weight="700" fill="currentColor">① 크레파스로 그린 부분 = 기름</text>
-<text x="360" y="26" font-size="17" font-weight="700" fill="currentColor">② 그림 없는 부분 = 물</text>
+<text x="16" y="26" font-size="16" font-weight="700" fill="currentColor">① 크레파스(유성재료)로 그린 곳 = 기름</text>
+<text x="360" y="26" font-size="16" font-weight="700" fill="currentColor">② 그림 없는 곳 = 물</text>
 <path d="M120 36v34M470 36v40" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
 <rect x="20" y="150" width="600" height="20" rx="3" fill="#b9bcc2"/><rect x="20" y="170" width="600" height="30" fill="#8b6b4a" opacity=".55"/>
 <text x="560" y="222" font-size="14" fill="currentColor" text-anchor="end">은박 호일 + 받침판</text>
 <rect x="60" y="120" width="120" height="30" rx="8" fill="#1c1b19"/><rect x="240" y="126" width="60" height="24" rx="8" fill="#1c1b19"/>
-<g fill="#3aa0d8">${[360,400,440,480,520,560].map((x,i)=>`<path d="M${x} ${150-(i%2)*4}c0 0-12-14-12-22a12 12 0 0024 0c0 8-12 22-12 22z" transform="rotate(180 ${x} ${136-(i%2)*4})"/>`).join('')}</g>
+<g fill="#3aa0d8">${[360,400,440,480,520,560].map((x,i)=>`<path d="M${x} ${150-(i%2)*4}c0 0-12-14-12-22a12 12 0 0 1 24 0c0 8-12 22-12 22z" transform="rotate(180 ${x} ${133-(i%2)*4})"/>`).join('')}</g>
 <g><rect x="40" y="76" width="200" height="36" rx="18" fill="#2c2b29"/><circle cx="140" cy="94" r="6" fill="#555"/></g>
 <path d="M60 116h120" stroke="#000" stroke-width="6"/>
 <rect x="20" y="246" width="290" height="44" rx="10" fill="#1c1b19"/><text x="165" y="274" font-size="16" fill="#fff" text-anchor="middle">기름 + 잉크 = 착! 붙어요</text>
@@ -240,7 +240,7 @@ const QZ={};
 function build(k){
  const g=G[k],is2=k==='g2';
  QZ[k+'1']=[
-  {q:'콜라 판화가 찍히는 가장 중요한 원리는?',o:['물과 기름이 서로 밀어내는 성질','콜라의 색이 종이에 물드는 성질','호일이 열을 받으면 부푸는 성질','잉크가 물에 잘 녹는 성질'],a:0,e:'크레파스(기름) 자리에는 잉크가 붙고, 물을 머금은 자리는 잉크를 밀어내요.'},
+  {q:'콜라 판화가 찍히는 가장 중요한 원리는?',o:['물과 기름이 서로 밀어내는 성질','콜라의 색이 종이에 물드는 성질','호일이 열을 받으면 부푸는 성질','잉크가 물에 잘 녹는 성질'],a:0,e:'크레파스(유성재료)로 그린 자리에는 잉크가 붙고, 물을 머금은 자리는 잉크를 밀어내요.'},
   {q:'콜라는 판에서 어떤 일을 할까요?',o:['그림을 진하게 칠해 준다','그림이 없는 부분의 호일 표면을 살짝 부식시켜 물을 잘 머금게 한다','호일을 받침판에 붙여 준다','잉크를 빨리 마르게 한다'],a:1,e:'콜라 속 산 성분이 그림 없는 부분을 살짝 바꿔서, 그곳이 물을 붙잡게 돼요.'},
   {q:'작품에 글자를 넣고 싶다면 호일에 어떻게 써야 할까요?',o:['평소처럼 쓴다','위아래를 뒤집어 쓴다','좌우를 뒤집어(거울 글씨로) 쓴다','글자는 아예 찍히지 않는다'],a:2,e:'판화는 찍으면 좌우가 바뀌어요. 글자는 거울에 비친 모양으로 써야 바르게 나와요.'},
   {q:'판화로 찍기 좋은 상징 이미지는?',o:['아주 가는 선이 빽빽한 그림','단순한 모양과 굵은 선·면으로 뜻을 담은 그림','사진처럼 사실적인 그림','글자만 가득한 그림'],a:1,e:'단순하고 굵을수록 또렷하게 찍히고, 보는 사람도 뜻을 빨리 알아봐요.'},
@@ -293,7 +293,8 @@ function build(k){
   <div class="card"><h3>2차시 · 찍고 나누기</h3><ul><li><b>5분</b>재료·안전 약속</li><li><b>8분</b>콜라 부식 → 헹굼 → 콩기름</li><li><b>15분</b>잉크 바르고 찍기</li><li><b>7분</b>패들렛 공유·감상</li><li><b>10분</b>뒷정리 + 퀴즈 2 + 성찰</li></ul></div></div>`},
  {p:1,n:'콜라 판화의 원리',m:'5분',h:`<h2>콜라로 판화를 찍는다고?<small>이 판화는 판을 파지 않아요. 평평한 판 위에서 ‘물과 기름’이 일을 해요.</small></h2>
   <div class="two"><div class="fig" style="color:var(--ink)">${princSVG}</div>
-  <div><p class="big">물과 기름은<br>서로 밀어낸다!</p><ol class="steps" style="margin-top:14px"><li><span><b>크레파스로 그리기</b>그림 자리에 기름이 생겨요.</span></li><li><span><b>콜라 붓기</b>그림 없는 곳이 살짝 부식되어 물을 머금어요.</span></li><li><span><b>젖은 판에 잉크</b>잉크는 기름 자리에만 붙어 그림이 찍혀요.</span></li></ol></div></div>
+  <div><p class="big">물과 기름은<br>서로 밀어낸다!</p><ol class="steps" style="margin-top:14px"><li><span><b>크레파스(유성재료)로 그리기</b>그림 자리에 기름이 생겨요.</span></li><li><span><b>콜라로 부식하기</b>그림 없는 곳만 살짝 부식되어 물을 좋아하는 면이 돼요.</span></li><li><span><b>기름으로 그림 지우기</b>색은 지워져도 그림 자리에 기름 막은 남아요.</span></li><li><span><b>물 조금 묻히고, 잉크 묻혀 찍기</b>물은 그림 없는 곳에, 잉크는 그림 자리에만 붙어요.</span></li></ol></div></div>
+  <div class="note"><b>잉크는 왜 그림 자리에만 묻을까?</b> 유성 잉크도 기름이에요. 기름 막이 있는 그림 자리에는 착 붙고, 물이 얇게 덮인 곳에서는 밀려나요.</div>
   <div class="note g">이렇게 판이 평평한 판화를 <b>평판화</b>라고 해요. 원래는 돌판으로 하던 ‘석판화’를 부엌 재료로 바꾼 방법이에요.</div>`},
  {p:1,n:is2?'사회 살펴보기':'진로 돌아보기',m:'12분',h:theme},
  {p:1,n:'Gemini와 아이디어 넓히기',m:'12분',h:`<h2>Gemini와 아이디어 넓히기<small>학교 계정으로 Gemini에 들어가, ○○ 부분만 내 생각으로 바꿔 물어봐요.</small></h2>
@@ -307,7 +308,7 @@ function build(k){
  {p:1,n:'호일 판 만들고 그리기',m:'13분',h:`<h2>호일 판 만들고 그리기<small>스케치를 호일로 옮겨요. 이제부터 판 표면은 손으로 만지지 않아요!</small></h2>
   <ol class="steps"><li><span><b>받침판에 호일 감싸기</b>엽서 크기(약 15×20cm) 받침판을 호일로 감싸요. 덜 반짝이는 면이 위로, 주름 없이 팽팽하게, 뒷면은 테이프로 고정.</span></li>
   <li><span><b>휴지로 살살 펴기</b>마른 휴지로 표면을 한 방향으로 쓸어 주름을 펴요. 손가락 대신 휴지!</span></li>
-  <li><span><b>크레파스로 진하게 그리기</b>크레파스나 오일파스텔로 꾹꾹 눌러 진하게. 연하게 그리면 연하게 찍혀요.</span></li>
+  <li><span><b>크레파스(유성재료)로 진하게 그리기</b>크레파스나 오일파스텔로 꾹꾹 눌러 진하게. 연하게 그리면 연하게 찍혀요.</span></li>
   <li><span><b>이름 쓰고 보관</b>뒷면에 번호·이름을 쓰고 모둠 바구니에. 2차시에 콜라로 새겨요.</span></li></ol>
   <div class="note">판의 그림 면에 손바닥이 닿으면 그 자국도 찍혀요. 판은 <b>가장자리만</b> 잡아요.</div>`},
  {p:1,n:'형성평가 퀴즈 1',m:'5분',h:`<h2>형성평가 퀴즈 1<small>원리와 상징 구상, 잘 이해했나요?</small></h2>${quiz(k+'1',QZ[k+'1'])}`},
