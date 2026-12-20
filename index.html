@@ -81,6 +81,7 @@ button{cursor:pointer}
 .note{border-left:5px solid var(--red);background:color-mix(in srgb,var(--red) 8%,var(--paper));padding:12px 16px;border-radius:0 12px 12px 0;margin-top:16px}
 .note.g{border-color:var(--g);background:color-mix(in srgb,var(--g) 9%,var(--paper))}
 .ex{font-size:14px!important;color:var(--soft);margin:6px 0 0}
+.steps.flow li{padding:10px 16px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 .fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -210,11 +211,11 @@ const heroSVG=`<svg viewBox="0 0 500 400" role="img" aria-label="은박 판 위�
 <path d="M60 40c0 0-22 30-22 46a22 22 0 0044 0c0-16-22-46-22-46z" fill="url(#cl)"/><circle cx="52" cy="84" r="5" fill="#fff6"/>
 </svg>`;
 const princSVG=`<svg viewBox="0 0 640 300" role="img" aria-label="콜라 판화 원리 단면도">
-<text x="16" y="26" font-size="16" font-weight="700" fill="currentColor">① 크레파스(유성재료)로 그린 곳 = 기름</text>
+<text x="16" y="26" font-size="16" font-weight="700" fill="currentColor">① 유성펜(유성재료)으로 그린 곳 = 기름</text>
 <text x="360" y="26" font-size="16" font-weight="700" fill="currentColor">② 그림 없는 곳 = 물</text>
 <path d="M120 36v34M470 36v40" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
-<rect x="20" y="150" width="600" height="20" rx="3" fill="#b9bcc2"/><rect x="20" y="170" width="600" height="30" fill="#8b6b4a" opacity=".55"/>
-<text x="560" y="222" font-size="14" fill="currentColor" text-anchor="end">은박 호일 + 받침판</text>
+<rect x="20" y="150" width="600" height="20" rx="3" fill="#b9bcc2"/>
+<text x="620" y="194" font-size="14" fill="currentColor" text-anchor="end">A4 크기 쿠킹호일</text>
 <rect x="60" y="120" width="120" height="30" rx="8" fill="#1c1b19"/><rect x="240" y="126" width="60" height="24" rx="8" fill="#1c1b19"/>
 <g fill="#3aa0d8">${[360,400,440,480,520,560].map((x,i)=>`<path d="M${x} ${150-(i%2)*4}c0 0-12-14-12-22a12 12 0 0 1 24 0c0 8-12 22-12 22z" transform="rotate(180 ${x} ${133-(i%2)*4})"/>`).join('')}</g>
 <g><rect x="40" y="76" width="200" height="36" rx="18" fill="#2c2b29"/><circle cx="140" cy="94" r="6" fill="#555"/></g>
@@ -240,18 +241,18 @@ const QZ={};
 function build(k){
  const g=G[k],is2=k==='g2';
  QZ[k+'1']=[
-  {q:'콜라 판화가 찍히는 가장 중요한 원리는?',o:['물과 기름이 서로 밀어내는 성질','콜라의 색이 종이에 물드는 성질','호일이 열을 받으면 부푸는 성질','잉크가 물에 잘 녹는 성질'],a:0,e:'크레파스(유성재료)로 그린 자리에는 잉크가 붙고, 물을 머금은 자리는 잉크를 밀어내요.'},
-  {q:'콜라는 판에서 어떤 일을 할까요?',o:['그림을 진하게 칠해 준다','그림이 없는 부분의 호일 표면을 살짝 부식시켜 물을 잘 머금게 한다','호일을 받침판에 붙여 준다','잉크를 빨리 마르게 한다'],a:1,e:'콜라 속 산 성분이 그림 없는 부분을 살짝 바꿔서, 그곳이 물을 붙잡게 돼요.'},
+  {q:'콜라 판화가 찍히는 가장 중요한 원리는?',o:['물과 기름이 서로 밀어내는 성질','콜라의 색이 종이에 물드는 성질','호일이 열을 받으면 부푸는 성질','잉크가 물에 잘 녹는 성질'],a:0,e:'유성펜(유성재료)으로 그린 자리에는 잉크가 붙고, 물을 머금은 자리는 잉크를 밀어내요.'},
+  {q:'콜라는 판에서 어떤 일을 할까요?',o:['그림을 진하게 칠해 준다','그림이 없는 부분의 호일 표면을 살짝 부식시켜 물을 잘 머금게 한다','호일을 더 두껍게 만들어 준다','잉크를 빨리 마르게 한다'],a:1,e:'콜라 속 산 성분이 그림 없는 부분을 살짝 바꿔서, 그곳이 물을 붙잡게 돼요.'},
   {q:'작품에 글자를 넣고 싶다면 호일에 어떻게 써야 할까요?',o:['평소처럼 쓴다','위아래를 뒤집어 쓴다','좌우를 뒤집어(거울 글씨로) 쓴다','글자는 아예 찍히지 않는다'],a:2,e:'판화는 찍으면 좌우가 바뀌어요. 글자는 거울에 비친 모양으로 써야 바르게 나와요.'},
   {q:'판화로 찍기 좋은 상징 이미지는?',o:['아주 가는 선이 빽빽한 그림','단순한 모양과 굵은 선·면으로 뜻을 담은 그림','사진처럼 사실적인 그림','글자만 가득한 그림'],a:1,e:'단순하고 굵을수록 또렷하게 찍히고, 보는 사람도 뜻을 빨리 알아봐요.'},
   {q:'Gemini를 바르게 쓰는 방법은?',o:['Gemini가 그려 준 그림을 그대로 따라 그린다','내 이름·전화번호를 넣어 더 정확히 묻는다','아이디어를 얻고, 최종 상징은 내가 고민해서 직접 그린다','답이 이상해도 그대로 믿는다'],a:2,e:'AI는 생각을 넓히는 도우미예요. 개인정보는 넣지 않고, 마지막 결정과 그림은 내가 해요.'}];
  QZ[k+'2']=[
-  {q:'호일 판의 그림 면을 손으로 만지면 안 되는 이유는?',o:['호일이 차가워서','손의 기름(지문)도 판에 찍혀서','콜라가 닿지 않아서','호일이 녹아서'],a:1,e:'손의 기름도 크레파스처럼 잉크를 붙잡아요. 판은 가장자리만 잡아요.'},
-  {q:'콜라를 판에 부어 두는 알맞은 시간은?',o:['5초','1~2분','10분','하루'],a:1,e:'타이머로 1분 30초 정도 두고 물로 헹궈요.'},
-  {q:'콩기름으로 판을 문지르니 그림이 사라졌어요. 어떻게 된 걸까요?',o:['실패했으니 처음부터 다시 그린다','정상이다. 그림 자리에 기름이 남아 잉크를 받는다','콜라를 더 붓는다','잉크를 아주 많이 바른다'],a:1,e:'놀라지 마세요! 눈에는 안 보여도 그림 자리에 기름이 스며 있어요.'},
-  {q:'롤러로 잉크를 바르기 직전, 판은 어떤 상태여야 할까요?',o:['바짝 말라 있어야 한다','물에 젖어 촉촉해야 한다','콜라가 묻어 있어야 한다','콩기름이 흥건해야 한다'],a:1,e:'판이 마르면 전체가 까맣게 찍혀요. 스펀지로 매번 촉촉하게!'},
-  {q:'잉크를 덜고 펴는 방법으로 알맞은 것은?',o:['손가락으로 떠서 종이 위에 편다','나무젓가락으로 콩알만큼 떠서 PVC 비닐 위에서 롤러로 얇게 편다','잉크통에 롤러를 바로 담근다','물을 섞어 붓으로 바른다'],a:1,e:'PVC 비닐 위에서 가로·세로로 굴려 사각사각 소리가 나면 딱 좋아요.'},
-  {q:'롤러와 PVC 비닐에 묻은 유성 잉크는 무엇으로 먼저 닦을까요?',o:['물','콩기름 묻힌 휴지','콜라','마른 손'],a:1,e:'유성 잉크는 기름으로 녹여 닦고, 물티슈로 마무리해요.'}];
+  {q:'호일의 덜 반짝이는 면(그림 면)을 손으로 만지면 안 되는 이유는?',o:['호일이 차가워서','손의 기름(지문)도 판에 찍혀서','콜라가 닿지 않아서','호일이 녹아서'],a:1,e:'손의 기름도 유성펜처럼 잉크를 붙잡아요. 판은 가장자리만 잡아요.'},
+  {q:'호일을 콜라에 담가 두는 알맞은 시간은?',o:['5초','1~2분','10분','하루'],a:1,e:'타이머로 1분 30초 정도 담근 뒤 신문지에 받쳐 자리로 돌아와요.'},
+  {q:'식용유와 물티슈로 문지르니 그림이 사라졌어요. 어떻게 된 걸까요?',o:['실패했으니 처음부터 다시 그린다','정상이다. 그림 자리에 기름이 남아 잉크를 받는다','콜라를 더 붓는다','잉크를 아주 많이 바른다'],a:1,e:'놀라지 마세요! 눈에는 안 보여도 그림 자리에 기름이 스며 있어요.'},
+  {q:'롤러로 잉크를 바르기 직전, 판은 어떤 상태여야 할까요?',o:['바짝 말라 있어야 한다','물에 젖어 촉촉해야 한다','콜라가 묻어 있어야 한다','식용유가 흥건해야 한다'],a:1,e:'판이 마르면 전체가 까맣게 찍혀요. 물티슈로 매번 촉촉하게!'},
+  {q:'잉크를 덜고 펴는 방법으로 알맞은 것은?',o:['손가락으로 떠서 종이 위에 편다','나무젓가락으로 콩알만큼 떠서 잉크판 유리 위에서 롤러로 얇게 편다','잉크통에 롤러를 바로 담근다','물을 섞어 붓으로 바른다'],a:1,e:'잉크판 유리 위에서 가로·세로로 굴려 사각사각 소리가 나면 딱 좋아요.'},
+  {q:'롤러와 잉크판에 묻은 유성 잉크는 무엇으로 먼저 닦을까요?',o:['물','식용유 묻힌 휴지','콜라','마른 손'],a:1,e:'유성 잉크는 기름으로 녹여 닦고, 물티슈로 마무리해요.'}];
 
  const theme=is2?`
   <h2>뉴스와 일상 속 사회 살펴보기<small>크롬북으로 사회의 모습을 찾고, 내 생각을 한 문장으로 정리해요.</small></h2>
@@ -282,7 +283,7 @@ function build(k){
 
  const padKey='colaPadlet-'+k, pad=store.get(padKey);
  const tpl=is2?`작품 제목: \n내가 본 사회의 모습: \n내가 바라는 사회: \n상징의 의미: \n어려웠던 점과 해결한 방법: `:`작품 제목: \n나의 진로: \n나의 약속(사회에 기여하는 모습): \n상징의 의미: \n어려웠던 점과 해결한 방법: `;
- const cks=['작품에 번호·이름 쓰고 건조대(신문지 위)에 올리기','PVC 위 남은 잉크는 나무젓가락으로 걷어 신문지에 버리기','롤러: 콩기름 휴지로 잉크 녹여 닦기 → 물티슈로 마무리 → 세워 두기','PVC 비닐: 콩기름 휴지 → 물티슈로 닦아 펴서 말리기','쟁반 콜라는 개수대에 물과 함께 버리고, 쟁반 헹궈 엎어 두기','잉크 묻은 호일 판은 일반 쓰레기로 (보관할 판은 이름 써서 제출)','손: 콩기름으로 먼저 문지른 뒤 비누로 씻기','책상·의자·바닥을 물티슈로 닦기 (끈적임 확인)','모둠 바구니 확인: 쟁반 1 · 롤러 1 · PVC 1 · 나무젓가락','크롬북은 충전함에 번호대로 꽂기'];
+ const cks=['작품에 번호·이름 쓰고 건조대(신문지 위)에 올리기','잉크판 유리 위에 남은 잉크는 나무젓가락으로 걷어 신문지에 버리기','롤러: 식용유 휴지로 잉크 녹여 닦기 → 물티슈로 마무리 → 세워 두기','잉크판: 유리를 식용유 휴지 → 물티슈로 닦고, 평평한 곳에 두어 말리기 (떨어뜨리지 않게 두 손으로!)','교실 앞 트레이의 콜라는 개수대에 물과 함께 버리고, 트레이를 헹궈 엎어 두기','잉크 묻은 호일 판은 일반 쓰레기로','손: 식용유로 먼저 문지른 뒤 비누로 씻기','책상·의자·바닥을 물티슈로 닦기 (끈적임 확인)','모둠 바구니 확인: 롤러 1 · 잉크판 1 · 나무젓가락 · 식용유','크롬북은 충전함에 번호대로 꽂기'];
 
  return [
  {p:1,n:'표지',m:'',h:`<div class="cover"><div>${chip(g.gr+' 성장수업',1)} ${chip('2차시 · 2층 미술실')}
@@ -290,10 +291,10 @@ function build(k){
  {p:1,n:'오늘의 목표와 흐름',m:'',h:`<h2>오늘 우리는<small>두 시간 동안 생각하고, 새기고, 찍고, 나눠요.</small></h2>
   <ol class="steps" style="margin-bottom:22px">${g.goals.map(s=>`<li><span>${s}</span></li>`).join('')}</ol>
   <div class="tl"><div class="card"><h3>1차시 · 생각하고 새기기</h3><ul><li><b>5분</b>콜라로 판화를? 원리 알기</li><li><b>12분</b>${is2?'뉴스·일상 속 사회 찾기':'나의 진로 돌아보기'} + Gemini</li><li><b>10분</b>상징 이미지 스케치</li><li><b>13분</b>호일 판 만들고 그리기</li><li><b>5분</b>형성평가 퀴즈 1</li></ul></div>
-  <div class="card"><h3>2차시 · 찍고 나누기</h3><ul><li><b>5분</b>재료·안전 약속</li><li><b>8분</b>콜라 부식 → 헹굼 → 콩기름</li><li><b>15분</b>잉크 바르고 찍기</li><li><b>7분</b>패들렛 공유·감상</li><li><b>10분</b>뒷정리 + 퀴즈 2 + 성찰</li></ul></div></div>`},
+  <div class="card"><h3>2차시 · 찍고 나누기</h3><ul><li><b>5분</b>재료·안전 약속</li><li><b>8분</b>콜라 부식 → 그림 지우기 → 기름 닦기</li><li><b>15분</b>잉크 바르고 찍기</li><li><b>7분</b>패들렛 공유·감상</li><li><b>10분</b>뒷정리 + 퀴즈 2 + 성찰</li></ul></div></div>`},
  {p:1,n:'콜라 판화의 원리',m:'5분',h:`<h2>콜라로 판화를 찍는다고?<small>이 판화는 판을 파지 않아요. 평평한 판 위에서 ‘물과 기름’이 일을 해요.</small></h2>
   <div class="two"><div class="fig" style="color:var(--ink)">${princSVG}</div>
-  <div><p class="big">물과 기름은<br>서로 밀어낸다!</p><ol class="steps" style="margin-top:14px"><li><span><b>크레파스(유성재료)로 그리기</b>그림 자리에 기름이 생겨요.</span></li><li><span><b>콜라로 부식하기</b>그림 없는 곳만 살짝 부식되어 물을 좋아하는 면이 돼요.</span></li><li><span><b>기름으로 그림 지우기</b>색은 지워져도 그림 자리에 기름 막은 남아요.</span></li><li><span><b>물 조금 묻히고, 잉크 묻혀 찍기</b>물은 그림 없는 곳에, 잉크는 그림 자리에만 붙어요.</span></li></ol></div></div>
+  <div><p class="big">물과 기름은<br>서로 밀어낸다!</p><ol class="steps" style="margin-top:14px"><li><span><b>유성펜(유성재료)으로 그리기</b>그림 자리에 기름이 생겨요.</span></li><li><span><b>콜라로 부식하기</b>그림 없는 곳만 살짝 부식되어 물을 좋아하는 면이 돼요.</span></li><li><span><b>기름으로 그림 지우기</b>색은 지워져도 그림 자리에 기름 막은 남아요.</span></li><li><span><b>물티슈로 닦고, 잉크 묻혀 찍기</b>물기는 그림 없는 곳에, 잉크는 그림 자리에만 붙어요.</span></li></ol></div></div>
   <div class="note"><b>잉크는 왜 그림 자리에만 묻을까?</b> 유성 잉크도 기름이에요. 기름 막이 있는 그림 자리에는 착 붙고, 물이 얇게 덮인 곳에서는 밀려나요.</div>
   <div class="note g">이렇게 판이 평평한 판화를 <b>평판화</b>라고 해요. 원래는 돌판으로 하던 ‘석판화’를 부엌 재료로 바꾼 방법이에요.</div>`},
  {p:1,n:is2?'사회 살펴보기':'진로 돌아보기',m:'12분',h:theme},
@@ -305,64 +306,82 @@ function build(k){
   <div class="grid"><div class="card foil"><h3>합치기</h3><p>두 사물을 하나로. <br>지구 + 손 = 지구를 지키는 손</p></div><div class="card foil"><h3>단순하게</h3><p>꼭 필요한 모양만 남기고 덜어내요. 실루엣으로 알아볼 수 있게!</p></div><div class="card foil"><h3>강조하기</h3><p>가장 중요한 것을 크게, 가운데에. 굵은 선과 꽉 찬 면으로.</p></div></div>
   <h3 style="margin:22px 0 10px;font-size:22px">판화 꿀팁</h3>
   <div class="grid" style="--n:4"><div class="card"><b>굵은 선</b><p>가는 선은 잘 안 찍혀요.</p></div><div class="card"><b>검은 면 활용</b><p>꽉 칠한 면이 힘 있게 나와요.</p></div><div class="card"><b>글자는 거울 글씨</b><p>찍으면 좌우가 바뀌어요.</p></div><div class="card"><b>테두리 1cm 여백</b><p>가장자리는 비워 둬요.</p></div></div>`},
- {p:1,n:'호일 판 만들고 그리기',m:'13분',h:`<h2>호일 판 만들고 그리기<small>스케치를 호일로 옮겨요. 이제부터 판 표면은 손으로 만지지 않아요!</small></h2>
-  <ol class="steps"><li><span><b>받침판에 호일 감싸기</b>엽서 크기(약 15×20cm) 받침판을 호일로 감싸요. 덜 반짝이는 면이 위로, 주름 없이 팽팽하게, 뒷면은 테이프로 고정.</span></li>
+ {p:1,n:'호일 판 만들고 그리기',m:'13분',h:`<h2>호일 판 만들고 그리기<small>스케치를 호일로 옮겨요. 덜 반짝이는 면이 그림을 그리는 면이에요.</small></h2>
+  <div class="note" style="font-size:1.12em;border-left-width:10px;margin:0 0 14px"><b style="display:block;font-size:1.3em;color:#c8202f">지문 주의! 덜 반짝이는 면은 만지지 않아요</b>손가락의 기름도 유성펜처럼 잉크를 붙잡아서, 지문이 그대로 까맣게 찍혀요. 자를 때도, 펼 때도, 그릴 때도 <b>가장자리만</b> 잡아요.</div>
+  <ol class="steps"><li><span><b>호일을 A4 크기로 자르기</b>쿠킹호일을 A4 크기(약 21×30cm)로 잘라요. 가장자리만 잡고, 덜 반짝이는 면이 위로 오게 매끈하고 평평한 책상 위에 바로 펼쳐요.</span></li>
   <li><span><b>휴지로 살살 펴기</b>마른 휴지로 표면을 한 방향으로 쓸어 주름을 펴요. 손가락 대신 휴지!</span></li>
-  <li><span><b>크레파스(유성재료)로 진하게 그리기</b>크레파스나 오일파스텔로 꾹꾹 눌러 진하게. 연하게 그리면 연하게 찍혀요.</span></li>
-  <li><span><b>이름 쓰고 보관</b>뒷면에 번호·이름을 쓰고 모둠 바구니에. 2차시에 콜라로 새겨요.</span></li></ol>
-  <div class="note">판의 그림 면에 손바닥이 닿으면 그 자국도 찍혀요. 판은 <b>가장자리만</b> 잡아요.</div>`},
+  <li><span><b>유성펜(유성재료)으로 진하게 그리기</b>내 자리에서 굵은 유성펜으로 호일에 바로 그려요. 세게 누르면 찢어지니 살살, 여러 번 덧칠해 진하게!</span></li>
+  <li><span><b>평평하게 보관하기</b>구겨지지 않게 신문지 사이에 평평하게 끼워 둬요. 2차시에 콜라로 새겨요.</span></li></ol>
+  <div class="note">그릴 때는 손 밑에 <b>깨끗한 종이</b>를 한 장 깔아요. 손바닥과 손날 자국도 막을 수 있어요.</div>`},
  {p:1,n:'형성평가 퀴즈 1',m:'5분',h:`<h2>형성평가 퀴즈 1<small>원리와 상징 구상, 잘 이해했나요?</small></h2>${quiz(k+'1',QZ[k+'1'])}`},
  {p:2,n:'재료와 도구',m:'5분',h:`<h2>재료와 도구<small>2학년·3학년이 함께 쓰는 재료예요. 아껴 쓰고, 제자리에!</small></h2>
   <div class="mat">
-   <div><b>쿠킹호일 300mm</b><span>판 만들기. 덜 반짝이는 면이 위로</span><br><em>2롤</em></div>
-   <div><b>콜라 1.25L</b><span>판을 부식시키는 액. 쟁반에 부어 모둠이 함께 써요</span><br><em>12병 · 마시지 않아요!</em></div>
-   <div><b>스테인리스 사각쟁반</b><span>콜라 부식과 헹굼 받침</span><br><em>6개 · 모둠당 1개</em></div>
+   <div><b>쿠킹호일 300mm</b><span>A4 크기로 잘라 바로 그려요. 덜 반짝이는 면이 위로, 그 면에 지문 금지!</span><br><em>2롤</em></div>
+   <div><b>콜라 1.25L</b><span>판을 부식시키는 액. 교실 앞 트레이에 담아 함께 써요</span><br><em>12병 · 마시지 않아요!</em></div>
+   <div><b>스테인리스 사각 트레이</b><span>콜라를 담아 호일을 부식시켜요</span><br><em>6개 · 교실 앞에 있어요</em></div>
    <div><b>판화 롤러 7.5cm</b><span>잉크를 얇게 펴서 판에 바르기</span><br><em>8개 · 모둠당 1개 + 여분 2</em></div>
    <div><b>판화용 유성잉크 검정</b><span>기름 자리에만 붙는 잉크</span><br><em>1kg</em></div>
-   <div><b>콩기름 1.5L</b><span>판 문지르기, 롤러·손의 잉크 녹이기</span><br><em>2병</em></div>
+   <div><b>식용유 (콩기름) 1.5L</b><span>호일의 그림 지우기, 롤러·손의 잉크 녹이기</span><br><em>2병</em></div>
    <div><b>나무젓가락</b><span>잉크통에서 잉크를 콩알만큼 뜨기</span></div>
-   <div><b>두꺼운 PVC 비닐</b><span>잉크를 롤러에 고르게 묻히는 잉크판</span></div>
-   <div><b>물티슈</b><span>마무리 청소, 책상·손 닦기</span><br><em>20팩</em></div>
+   <div><b>잉크판 (나무틀 + 유리)</b><span>유리 위에서 잉크를 얇게 펴서 롤러에 고르게 묻혀요</span><br><em>유리 조심! 두 손으로 들어요</em></div>
+   <div><b>물티슈</b><span>그림 지우기 1장, 기름 닦기 1장, 마무리 청소</span><br><em>20팩</em></div>
   </div>
-  <p class="ex" style="margin-top:12px">미술실 비치품도 함께 써요: 받침판(두꺼운 판지), 크레파스·오일파스텔, 얇은 종이(화선지·복사지), 숟가락, 스펀지, 물통, 신문지, 테이프 · 구입 재료 총 246,500원</p>`},
+  <p class="ex" style="margin-top:12px">미술실 비치품도 함께 써요: 굵은 유성펜, 얇은 종이(화선지·복사지), 마른 휴지(바렌 대신), 신문지</p>`},
  {p:2,n:'안전 약속',m:'',h:`<h2>안전 약속<small>판화실은 물, 기름, 잉크가 함께 있는 곳이에요.</small></h2>
+  <div class="note" style="font-size:1.12em;border-left-width:10px;margin:0 0 14px"><b style="display:block;font-size:1.3em;color:#c8202f">시작 전에! 앞치마 매기, 소매 꼭 걷기</b>두 가지를 모두 마친 사람만 재료를 만져요. 긴소매는 팔꿈치까지 걷어요.</div>
   <div class="grid" style="--n:3">
    <div class="card"><h3>콜라는 재료</h3><p>실습용 콜라는 절대 마시지 않아요.</p></div>
-   <div class="card"><h3>잉크는 안 지워져요</h3><p>유성 잉크는 옷에 묻으면 잘 안 빠져요. 소매 걷고 앞치마·토시.</p></div>
+   <div class="card"><h3>잉크는 안 지워져요</h3><p>유성 잉크는 옷에 묻으면 잘 안 빠져요. <b>앞치마를 매고, 소매는 꼭 걷어요!</b></p></div>
+   <div class="card"><h3>잉크판은 유리</h3><p>두 손으로 들고 책상 안쪽에 둬요. 깨지면 만지지 말고 바로 선생님께!</p></div>
    <div class="card"><h3>호일 모서리</h3><p>날카로울 수 있어요. 가장자리는 접어 두기.</p></div>
    <div class="card"><h3>흘리면 바로</h3><p>물·콜라를 흘리면 바로 닦아요. 바닥이 미끄러워요.</p></div>
    <div class="card"><h3>크롬북 보호</h3><p>실습 중엔 덮어서 멀리. 손 씻고 다시 열어요.</p></div>
    <div class="card"><h3>환기</h3><p>창문을 열어요. 냄새로 어지러우면 바로 말해요.</p></div>
   </div>
-  <div class="note g"><b>모둠 자리 배치</b> · 모둠마다 쟁반 1, 롤러 1, PVC 잉크판 1, 물통·스펀지를 둬요. 잉크 자리와 콜라 자리는 떨어뜨려요.</div>`},
- {p:2,n:'콜라로 새기기',m:'8분',h:`<h2>콜라로 새기기<small>쟁반 위에서 판에 콜라를 부어 그림 전체가 잠기게 해요.</small></h2>
-  <div class="two"><ol class="steps"><li><span><b>쟁반에 판 놓고 콜라 붓기</b>판 위에 콜라를 천천히 부어 그림을 덮어요. 쟁반의 콜라는 모둠 친구와 다시 써요.</span></li>
-   <li><span><b>1분 30초 기다리기</b>쟁반을 살살 흔들어 콜라가 고루 닿게. 오른쪽 타이머를 써요.</span></li>
-   <li><span><b>물로 헹구기</b>물통의 깨끗한 물을 부어 콜라를 씻어 내요. 판은 가장자리만!</span></li></ol>
+  <div class="note g"><b>모둠 자리 배치</b> · 모둠 자리에는 롤러 1, 잉크판 1, 식용유, 물티슈, 마른 휴지를 둬요. 콜라 트레이는 교실 앞에 있어요.</div>`},
+ {p:2,n:'한눈에 보는 순서',m:'',h:`<h2>한눈에 보는 순서<small>작업하는 동안 이 화면을 켜 두고 차례를 확인해요.</small></h2>
+  <ol class="steps flow"><li><span><b>유성펜으로 그리기</b>내 자리에서 호일의 덜 반짝이는 면에 그려요. (1차시)</span></li>
+   <li><span><b>콜라 트레이에 넣어 부식하기</b>호일을 들고 교실 앞으로 가서, 콜라가 담긴 트레이에 1분 30초 담가요.</span></li>
+   <li><span><b>신문지에 받쳐 자리로 오기</b>콜라가 바닥에 떨어지지 않게 신문지로 받쳐 들어요.</span></li>
+   <li><span><b>식용유 + 물티슈 1장으로 그림 지우기</b>찢어지지 않게 살살, 그림을 깨끗하게 지워요.</span></li>
+   <li><span><b>새 물티슈 1장으로 기름 닦기</b>모둠 자리의 새 물티슈로 남은 기름을 깨끗하게 닦아요.</span></li>
+   <li><span><b>롤러로 잉크 얇게 바르기</b>잉크는 조금만! 얇게 펴서 호일 위에 문질러요.</span></li>
+   <li><span><b>종이 덮고 문질러 찍기 (2인 1조)</b>한 명은 종이를 꼭 잡고, 한 명은 마른 휴지 뭉치로 문질러요.</span></li></ol>`},
+ {p:2,n:'콜라로 새기기',m:'8분',h:`<h2>콜라로 새기기<small>교실 앞에 있는 콜라 트레이에서 모둠별로 차례차례 해요.</small></h2>
+  <div class="note" style="margin:0 0 14px"><b>지문 주의!</b> 호일을 옮길 때도 덜 반짝이는 면은 만지지 말고 <b>가장자리만</b> 잡아요.</div>
+  <div class="two"><ol class="steps"><li><span><b>호일 들고 앞으로 나가기</b>신문지 한 장도 함께 챙겨요. 뛰지 않고 차례를 지켜요.</span></li>
+   <li><span><b>콜라 트레이에 담그기</b>그림이 위로 오게, 호일이 접히지 않게 넣어 그림 전체가 잠기게 해요.</span></li>
+   <li><span><b>1분 30초 기다리기</b>트레이를 살살 흔들어 콜라가 고루 닿게. 타이머를 써요.</span></li>
+   <li><span><b>신문지에 받쳐 돌아가기</b>콜라를 트레이 위에서 살짝 흘려 보낸 뒤, 호일을 신문지에 받쳐 자리로 가요.</span></li></ol>
   <div class="timer"><div class="t" id="tm">01:30</div><div class="row">${[60,90,120].map(s=>`<button type="button" data-ts="${s}">${s/60>=1?(s%60?'1분 30초':s/60+'분'):s+'초'}</button>`).join('')}</div>
    <div class="row"><button type="button" class="main" data-tm="go">시작</button><button type="button" data-tm="reset">다시</button></div><small>시간이 끝나면 소리가 나요</small></div></div>`},
- {p:2,n:'콩기름과 물',m:'',h:`<h2>콩기름 바르고, 촉촉하게<small>여기서 그림이 사라져도 놀라지 마세요. 정상이에요!</small></h2>
-  <ol class="steps"><li><span><b>콩기름 몇 방울</b>판 위에 콩기름을 3~4방울 떨어뜨리고 휴지로 판 전체를 살살 문질러요. 크레파스 그림이 녹아 사라져요.</span></li>
-  <li><span><b>물 스펀지로 닦기</b>물에 적신 스펀지로 판을 닦아 기름기를 걷어 내요. 그림 자리에는 기름이 남아 있어요.</span></li>
-  <li><span><b>계속 촉촉하게</b>잉크를 바르기 전마다 스펀지로 판을 적셔요. 물방울이 맺힐 만큼은 말고, 반짝반짝 젖은 정도!</span></li></ol>
+ {p:2,n:'그림 지우고 기름 닦기',m:'',h:`<h2>그림 지우고, 기름 닦기<small>그림이 사라져도 놀라지 마세요. 정상이에요!</small></h2>
+  <ol class="steps"><li><span><b>식용유 + 물티슈 1장으로 그림 지우기</b>호일에 식용유를 3~4방울 떨어뜨리고, 물티슈로 문질러 그림을 깨끗하게 지워요.</span></li>
+   <li><span><b>새 물티슈 1장으로 기름 닦기</b>모둠 자리에 있는 새 물티슈로 남아 있는 기름을 깨끗하게 닦아요. 그림 자리에는 보이지 않는 기름 막이 남아요.</span></li>
+   <li><span><b>촉촉할 때 바로 잉크로!</b>물티슈의 물기가 잉크를 밀어내는 일을 해요. 마르기 전에 잉크를 발라요.</span></li></ol>
+  <div class="note"><b>살살!</b> 호일은 얇아서 세게 문지르면 찢어져요. 한 손으로 가장자리를 잡고 가볍게 닦아요.</div>
   <div class="note g">눈에는 안 보여도 그림 자리에 기름이 스며 있어서, 잉크를 바르면 그림이 다시 나타나요.</div>`},
- {p:2,n:'잉크와 롤러',m:'15분',h:`<h2>잉크를 롤러에 묻히기<small>나무젓가락으로 뜨고, PVC 비닐 위에서 펴요.</small></h2>
-  <div class="grid" style="--n:3"><div class="card foil"><h3>뜨기</h3><p>나무젓가락으로 잉크를 콩알 2~3개만큼 떠서 PVC 비닐 위에 놓아요.</p></div>
+ {p:2,n:'잉크와 롤러',m:'15분',h:`<h2>잉크를 롤러에 묻히기<small>나무젓가락으로 뜨고, 잉크판 유리 위에서 펴요.</small></h2>
+  <div class="note" style="font-size:1.12em;border-left-width:10px;margin:0 0 14px"><b style="display:block;font-size:1.3em;color:#c8202f">유리 조심! 잉크판 안에는 유리가 있어요</b>두 손으로 나무틀을 잡고 옮기고, 책상 안쪽 평평한 곳에 둬요. 위에 물건을 올리거나 롤러로 세게 누르지 않아요. 깨지면 <b>절대 손대지 말고</b> 바로 선생님을 불러요.</div>
+  <div class="grid" style="--n:3"><div class="card foil"><h3>뜨기</h3><p>나무젓가락으로 잉크를 콩알만큼 조금만 떠서 잉크판 유리 위에 놓아요.</p></div>
   <div class="card foil"><h3>펴기</h3><p>롤러를 가로·세로로 굴려 얇고 고르게. ‘사각사각’ 소리와 벨벳 같은 무늬가 나면 OK.</p></div>
-  <div class="card foil"><h3>바르기</h3><p>촉촉한 판 위에 롤러를 가볍게 여러 번 굴려요. 꾹 누르면 호일이 찢어져요.</p></div></div>
-  <div class="note">잉크는 적게 시작해서 모자라면 더해요. 많이 바르면 그림이 뭉개져요. 롤러는 다시 판을 적신 뒤에 굴려요.</div>`},
- {p:2,n:'종이에 찍기',m:'',h:`<h2>종이에 찍기<small>한 판으로 2~3장 찍을 수 있어요. 가장 잘 나온 한 장을 골라요.</small></h2>
-  <ol class="steps"><li><span><b>종이 올리기</b>얇은 종이를 판 위에 살며시 올려요. 올린 뒤에는 움직이지 않기!</span></li>
-  <li><span><b>숟가락으로 문지르기</b>한 손으로 종이를 누르고, 숟가락 뒷면으로 작은 원을 그리며 골고루 문질러요.</span></li>
-  <li><span><b>천천히 떼기</b>모서리 한쪽부터 천천히 들어 올려요. 짜잔!</span></li>
-  <li><span><b>다시 찍기</b>판 적시기 → 잉크 바르기 → 찍기를 반복해요. 찍을수록 더 또렷해지기도 해요.</span></li></ol>`},
+  <div class="card foil"><h3>바르기</h3><p>호일 가장자리를 한 손으로 잡고, 촉촉한 판 위에 롤러를 가볍게 여러 번 굴려요. 꾹 누르면 찢어져요.</p></div></div>
+  <div class="note">잉크는 적게 시작해서 모자라면 더해요. 많이 바르면 그림이 뭉개져요. 다시 찍을 때는 물티슈로 호일을 촉촉하게 닦고 발라요.</div>`},
+ {p:2,n:'종이에 찍기',m:'',h:`<h2>종이에 찍기<small>2인 1조로 서로 도와요. 친구 작품도 내 작품처럼!</small></h2>
+  <div class="note" style="font-size:1.12em;border-left-width:10px;margin:0 0 14px"><b style="display:block;font-size:1.3em;color:#c8202f">종이가 흔들리지 않게!</b>종이가 움직이면 그림이 두 겹으로 번져요. 한 명은 끝까지 종이를 꼭 잡아요.</div>
+  <div class="grid" style="--n:2;margin-bottom:14px"><div class="card"><h3>잡는 사람</h3><p>종이 가장자리를 두 손으로 눌러 움직이지 않게 잡아요.</p></div><div class="card"><h3>문지르는 사람</h3><p>마른 휴지 뭉치로 작은 원을 그리며 골고루 문질러요.</p></div></div>
+  <ol class="steps"><li><span><b>종이 덮기</b>종이를 호일 위에 살며시 덮어요. 덮은 뒤에는 움직이지 않기!</span></li>
+   <li><span><b>마른 휴지 뭉치로 문지르기</b>마른 휴지를 단단하게 뭉쳐 바렌 대신 써요. 잉크가 잘 묻어나도록 가운데에서 바깥쪽으로 빠짐없이 문질러요.</span></li>
+   <li><span><b>천천히 떼기</b>모서리 한쪽부터 천천히 들어 올려요. 짜잔!</span></li>
+   <li><span><b>역할 바꿔 다시 찍기</b>물티슈로 호일을 촉촉하게 닦기 → 잉크 바르기 → 찍기. 이번에는 친구 작품을 찍어요.</span></li></ol>
+  <div class="note g"><b>바렌이란?</b> 판화를 찍을 때 종이 뒷면을 문지르는 도구예요. 우리는 마른 휴지 뭉치로 대신해요.</div>`},
  {p:2,n:'이럴 땐 이렇게',m:'',h:`<h2>이럴 땐 이렇게!<small>실패는 판화의 일부예요. 원인을 찾으면 다음 장이 더 좋아져요.</small></h2>
   <table class="stack"><thead><tr><th>이런 일이 생겼어요</th><th>왜 그럴까?</th><th>이렇게 해 봐요</th></tr></thead><tbody>
-  <tr><td>전체가 까맣게 찍혀요</td><td>판이 말랐거나 잉크가 너무 많아요</td><td>스펀지로 판을 닦아 다시 적시고 잉크를 줄여요</td></tr>
-  <tr><td>그림이 흐려요</td><td>잉크가 적거나 크레파스를 연하게 그렸어요</td><td>롤러를 몇 번 더 굴리고, 숟가락으로 더 꼼꼼히 문질러요</td></tr>
-  <tr><td>손자국이 찍혀요</td><td>판 표면을 손으로 만졌어요</td><td>그 자국도 작품의 흔적! 다음 판은 가장자리만 잡아요</td></tr>
-  <tr><td>호일이 찢어졌어요</td><td>롤러를 세게 눌렀어요</td><td>찢어진 곳은 피해서 찍고, 롤러는 가볍게</td></tr>
-  <tr><td>그림이 두 겹으로 번져요</td><td>문지르는 동안 종이가 움직였어요</td><td>한 손으로 종이를 꼭 누르고 문질러요</td></tr></tbody></table>`},
+  <tr><td>전체가 까맣게 찍혀요</td><td>판이 말랐거나 잉크가 너무 많아요</td><td>물티슈로 판을 닦아 다시 촉촉하게 하고 잉크를 줄여요</td></tr>
+  <tr><td>그림이 흐려요</td><td>잉크가 적거나 유성펜을 연하게 그렸어요</td><td>롤러를 몇 번 더 굴리고, 마른 휴지 뭉치로 더 꼼꼼히 문질러요</td></tr>
+  <tr><td>손자국이 찍혀요</td><td>덜 반짝이는 면을 손으로 만져 지문의 기름이 묻었어요</td><td>그 자국도 작품의 흔적! 다음 판은 가장자리만 잡아요</td></tr>
+  <tr><td>호일이 찢어졌어요</td><td>유성펜이나 롤러를 세게 눌렀어요</td><td>찢어진 곳은 피해서 찍고, 유성펜과 롤러는 가볍게 여러 번</td></tr>
+  <tr><td>그림이 두 겹으로 번져요</td><td>문지르는 동안 종이가 움직였어요</td><td>2인 1조로, 한 명은 종이를 꼭 잡고 한 명이 문질러요</td></tr></tbody></table>`},
  {p:2,n:'패들렛 공유',m:'7분',h:`<h2>패들렛에 작품 공유하기<small>손을 깨끗이 씻은 뒤 크롬북을 열어요.</small></h2>
   <div class="two"><div><ol class="steps"><li><span><b>사진 찍기</b>밝은 곳에서 그림자 없이, 작품을 정면에서. 호일 판과 함께 찍어도 좋아요.</span></li>
    <li><span><b>글 쓰기</b>아래 틀을 복사해서 채워요.</span></li><li><span><b>친구 작품 감상</b>친구 작품 2개에 댓글 달기: 칭찬 하나 + 궁금한 점 하나.</span></li></ol></div>
@@ -409,7 +428,7 @@ function updCk(){const box=document.querySelector('[data-ck]');if(!box)return;co
 /* ---------- 타이머 ---------- */
 let actx=null;
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-function paintTimer(){const t=document.getElementById('tm');if(!t)return;const T=st.timer;t.textContent=T.end?'헹궈요!':fmt(T.left);t.classList.toggle('end',T.end);
+function paintTimer(){const t=document.getElementById('tm');if(!t)return;const T=st.timer;t.textContent=T.end?'꺼내요!':fmt(T.left);t.classList.toggle('end',T.end);
  const b=document.querySelector('[data-tm=go]');if(b)b.textContent=T.run?'멈춤':'시작'}
 function beep(){try{if(!actx)return;[0,.35,.7].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(actx.destination);o.start(actx.currentTime+d);o.stop(actx.currentTime+d+.22)})}catch(e){}}
 function tick(){const T=st.timer;T.left--;if(T.left<=0){T.left=0;clearInterval(T.run);T.run=null;T.end=true;beep()}paintTimer()}
