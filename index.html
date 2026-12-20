@@ -185,6 +185,34 @@ body.full .stage{min-height:100vh}
 }
 @media(max-width:800px){.steps.nine{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}}
 @media(max-width:600px){.opts,.picks{grid-template-columns:minmax(0,1fr)}.prompt{grid-template-columns:minmax(0,1fr)}.nav button{padding:8px 16px}.top .brand{font-size:17px}}
+/* 한 화면 맞춤: 넓은 화면에서는 스크롤 없이 내용 크기를 자동으로 조절 */
+.qtabs{display:flex;gap:8px;flex-wrap:wrap}.qtabs button{min-width:56px;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-weight:900;font-size:17px}
+.qtabs button.ok{border-color:var(--ok);color:var(--ok)}.qtabs button.no{border-color:var(--no);color:var(--no)}.qtabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.qz .q{padding:22px 26px}.qz .q h3{font-size:28px}.qz .opt{font-size:21px;min-height:64px}.qz .fb{font-size:20px!important}.qz .fb .btn{margin-left:10px}
+@media(min-width:901px){
+ html,body{height:100%}body{overflow:hidden}
+ .wrap{height:calc(100dvh - var(--toph,60px));min-height:0}
+ body.full .wrap,body.full .stage{height:100dvh;min-height:0}
+ .stage{min-height:0;padding:10px 18px 14px;gap:8px}
+ .nav{position:static;margin:0;padding:0}.nav button{min-height:44px;padding:6px 20px}
+ .slide{min-height:0;padding:20px 28px;border-radius:18px;overflow:auto}
+ .meta{margin-bottom:8px}.slide h2{margin-bottom:14px}.slide h2 small{margin-top:6px}
+ .toc{position:static;max-height:none;height:100%;padding:8px 10px;display:flex;flex-direction:column;overflow:auto}
+ .toc h3{margin:6px 8px 2px;flex:none}.toc button{flex:1 1 0;min-height:24px;max-height:42px;padding:0 10px;line-height:1.2}
+ .slide .fit{position:relative}.slide .meta{position:absolute;right:0;top:6px;margin:0}.slide h2{padding-right:250px;font-size:40px}.slide h2 small{font-size:19px}
+ .slide h2+*,.slide h2+.note{margin-top:0}
+ .fit>.steps:not(.nine):not(.duo){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps li{padding:12px 14px;line-height:1.45}.card{padding:14px 18px;line-height:1.45}.note{padding:10px 16px;margin-top:12px;line-height:1.45}
+ .side .in{padding:12px 16px;gap:8px;line-height:1.45}.side .card{padding:10px 14px}.side .ladder div{padding:8px 12px}.side>header{padding:6px 16px}.side .ask{padding:12px 16px}
+ .side ul.goal li{line-height:1.45}.tl li{padding:4px 0}.tl .card h3{margin-bottom:2px}
+ .ck.one label{padding:10px 18px}
+ .mat{grid-template-columns:repeat(4,minmax(0,1fr))}.mat div{padding:12px 14px;line-height:1.4}.mat b{font-size:20px}.mat span{font-size:18px}.mat em{font-size:16px}.mat+.ex{font-size:17px!important}
+ .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.rowb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:12px}.rowb .field,.rowb .note{margin:0!important}
+ .clock{padding:16px;margin-bottom:12px}.clock .now{font-size:150px}.clock .out{margin-top:8px}
+ .two .fig{min-height:300px}
+ .homefit{height:calc(100dvh - var(--toph,60px));overflow:auto}
+ .homefit .hero{padding-top:20px;padding-bottom:16px}.homefit .start{padding-bottom:20px}.homefit .homeinfo{padding-bottom:12px}
+}
 </style>
 </head>
 <body>
@@ -247,9 +275,10 @@ const prompt=(t,p)=>`<div class="prompt"><p><b>${t}</b>${esc(p)}</p><button clas
 function quiz(id,items){
  const s=st.quiz[id]||(st.quiz[id]={});
  const got=Object.keys(s).filter(k=>s[k]===items[k].a).length;
- return `<div class="qz" data-quiz="${id}">${items.map((q,i)=>{const ch=s[i];const done=ch!==undefined;
+ const cur=Math.min((st.qi=st.qi||{})[id]||0,items.length-1);
+ return `<div class="qz" data-quiz="${id}"><div class="qtabs">${items.map((q,i)=>`<button type="button" data-qi="${i}" class="${i===cur?'on':s[i]===undefined?'':s[i]===q.a?'ok':'no'}" aria-label="${i+1}번 문제">Q${i+1}</button>`).join('')}</div>${items.map((q,i)=>{if(i!==cur)return '';const ch=s[i];const done=ch!==undefined;
   return `<div class="q"><h3><span>Q${i+1}.</span> ${q.q}</h3><div class="opts">${q.o.map((o,j)=>`<button type="button" class="opt ${done&&j===q.a?'right':''} ${done&&j===ch&&j!==q.a?'wrong':''}" data-q="${i}" data-o="${j}" ${done?'disabled':''}>${o}</button>`).join('')}</div>
-  ${done?`<p class="fb">${ch===q.a?'<b class="o">정답!</b> ':'<b class="x">아쉬워요.</b> '}${q.e}</p>`:''}</div>`}).join('')}
+  ${done?`<p class="fb">${ch===q.a?'<b class="o">정답!</b> ':'<b class="x">아쉬워요.</b> '}${q.e}${i<items.length-1?`<button class="btn" type="button" data-qi="${i+1}">다음 문제 →</button>`:''}</p>`:''}</div>`}).join('')}
   <div class="score"><span>맞힌 문제</span><span class="n">${got} / ${items.length}</span><span>${Object.keys(s).length===items.length?(got===items.length?'완벽해요! 다음 단계로 가요.':'틀린 문제의 설명을 다시 읽어 봐요.'):'모두 풀면 점수가 나와요.'}</span><button type="button" data-reset="${id}">다시 풀기</button></div></div>`;
 }
 /* 주소와 QR: 주소를 바꾸면 QR도 새로 만들어야 해요 */
@@ -312,13 +341,13 @@ function build(){
  {p:1,n:'콜라 판화의 원리',m:'5분',h:`<h2>콜라로 판화를 찍는다고?<small>이 판화는 판을 파지 않아요. 평평한 판 위에서 ‘물과 기름’이 일을 해요.</small></h2>
   <div class="two"><div class="fig" style="color:var(--ink)">${princSVG}</div>
   <div><p class="big">물과 기름은<br>서로 밀어낸다!</p><ol class="steps" style="margin-top:14px"><li><span><b>마카펜(유성)으로 그리기</b>그림 자리에 기름이 생겨요.</span></li><li><span><b>콜라로 부식하기</b>그림 없는 곳만 살짝 부식되어 물을 좋아하는 면이 돼요.</span></li><li><span><b>물로 콜라 씻기</b>물기는 그림 없는 곳에 얇게 남아요.</span></li><li><span><b>잉크 바르고 찍기</b>유성 잉크는 기름이 있는 그림 자리에만 붙어요.</span></li></ol></div></div>
-  <div class="note"><b>잉크는 왜 그림 자리에만 묻을까?</b> 유성 잉크도 기름이에요. 기름 성분이 있는 그림 자리에는 착 붙고, 물이 얇게 덮인 곳에서는 밀려나요.</div>
-  <div class="note g">이렇게 판이 평평한 판화를 <b>평판화</b>라고 해요. 원래는 돌판으로 하던 ‘석판화’를 부엌 재료로 바꾼 방법이에요.</div>`},
+  <div class="row2"><div class="note"><b>잉크는 왜 그림 자리에만 묻을까?</b> 유성 잉크도 기름이에요. 기름 성분이 있는 그림 자리에는 착 붙고, 물이 얇게 덮인 곳에서는 밀려나요.</div>
+  <div class="note g">이렇게 판이 평평한 판화를 <b>평판화</b>라고 해요. 원래는 돌판으로 하던 ‘석판화’를 부엌 재료로 바꾼 방법이에요.</div></div>`},
  {p:1,n:'학년별 주제 찾기',m:'12분',h:`<h2>나의 주제 찾기<small>내 학년 칸을 보고 크롬북으로 찾아, 학습지에 나만의 생각을 채워요.</small></h2>${pair(T2,T3,'뉴스와 일상 속 사회 살펴보기','나의 진로 돌아보기')}`},
  {p:1,n:'Gemini와 아이디어 넓히기',m:'12분',h:`<h2>Gemini와 아이디어 넓히기<small>학교 계정으로 Gemini에 들어가, ○○ 부분만 내 생각으로 바꿔 물어봐요.</small></h2>
   ${pair(P2.map(p=>prompt(p[0],p[1])).join(''),P3.map(p=>prompt(p[0],p[1])).join(''),'내가 살아갈 사회','나의 진로와 약속')}
-  <div class="field" style="margin-top:16px"><a class="btn" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini 열기</a></div>
-  <div class="note"><b>AI 사용 약속</b> · 이름, 학교, 전화번호 같은 개인정보는 넣지 않아요. · AI가 준 답은 ‘재료’일 뿐, 고르고 바꾸는 건 나! · 마음에 든 아이디어는 학습지에 내 말로 옮겨 적어요.</div>`},
+  <div class="rowb"><div class="field" style="margin-top:16px"><a class="btn" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini 열기</a></div>
+  <div class="note"><b>AI 사용 약속</b> · 이름, 학교, 전화번호 같은 개인정보는 넣지 않아요. · AI가 준 답은 ‘재료’일 뿐, 고르고 바꾸는 건 나! · 마음에 든 아이디어는 학습지에 내 말로 옮겨 적어요.</div></div>`},
  {p:1,n:'최종 스케치',m:'10분',h:`<h2>최종 스케치<small>내 주제를 나타낼 상징 이미지 하나를 정해, 학습지 4번에 크게 그려요.</small></h2>
   <h3 style="margin:8px 0 10px;font-size:22px">판화 꿀팁</h3>
   <div class="grid" style="--n:2"><div class="card"><h3>굵은 선</h3><p>가는 선은 잘 안 찍혀요. 단순한 모양으로 그려요.</p></div><div class="card"><h3>검은 면 활용</h3><p>꽉 칠한 면이 힘 있게 나와요.</p></div><div class="card"><h3>글자는 거울 글씨</h3><p>찍으면 좌우가 바뀌어요. 호일에는 거울 글씨로 써요.</p></div><div class="card"><h3>테두리 1cm 여백</h3><p>가장자리는 비워 둬요.</p></div></div>
@@ -348,7 +377,7 @@ function build(){
   <p class="ex" style="margin-top:12px">미술실 비치품도 함께 써요: 굵은 마카펜(유성), 풀뚜껑(바렌 대신), 휴지, 신문지</p>`},
  {p:2,n:'안전 약속',m:'',h:`<h2>안전 약속<small>판화실은 물, 기름, 잉크가 함께 있는 곳이에요.</small></h2>
   <div class="note" style="font-size:1.12em;border-left-width:10px;margin:0 0 14px"><b style="display:block;font-size:1.3em;color:#c8202f">시작 전에! 앞치마 매기, 소매 꼭 걷기</b>두 가지를 모두 마친 사람만 재료를 만져요. 긴소매는 팔꿈치까지 걷어요.</div>
-  <div class="grid" style="--n:3">
+  <div class="grid" style="--n:4">
    <div class="card"><h3>콜라는 재료</h3><p>실습용 콜라는 절대 마시지 않아요.</p></div>
    <div class="card"><h3>잉크는 안 지워져요</h3><p>유성 잉크는 옷에 묻으면 잘 안 빠져요. <b>앞치마를 매고, 소매는 꼭 걷어요!</b></p></div>
    <div class="card"><h3>잉크판은 유리</h3><p>두 손으로 들고 책상 안쪽에 둬요. 깨지면 만지지 말고 바로 선생님께!</p></div>
@@ -419,21 +448,28 @@ function build(){
 let SL=[];
 function setBody(){document.body.className=(st.view==='home'?'':st.view)+(document.body.classList.contains('full')?' full':'');}
 function renderHome(){
- app.innerHTML=`<section class="hero"><div><h1><em>콜라</em>로 새기는<br>판화 성장수업</h1><p>은박 호일에 그리고, 콜라로 새기고, 잉크로 찍어요. 2학년과 3학년이 같은 화면을 보며 함께 배워요. 수업 중에는 슬라이드로, 수업 뒤에는 다시 찾아보는 안내서로 쓸 수 있어요.</p></div><div class="fig">${heroSVG}</div><div class="appqr"><b>QR로 이 웹앱 열기</b><a class="qr" href="${URLS.app}" aria-label="웹앱 주소 열기">${QR.app}</a><a href="${URLS.app}">${URLS.app.replace('https://','')}</a></div></section>
+ app.innerHTML=`<div class="homefit"><div class="fitbox"><div class="fit"><section class="hero"><div><h1><em>콜라</em>로 새기는<br>판화 성장수업</h1><p>은박 호일에 그리고, 콜라로 새기고, 잉크로 찍어요. 2학년과 3학년이 같은 화면을 보며 함께 배워요. 수업 중에는 슬라이드로, 수업 뒤에는 다시 찾아보는 안내서로 쓸 수 있어요.</p></div><div class="fig">${heroSVG}</div><div class="appqr"><b>QR로 이 웹앱 열기</b><a class="qr" href="${URLS.app}" aria-label="웹앱 주소 열기">${QR.app}</a><a href="${URLS.app}">${URLS.app.replace('https://','')}</a></div></section>
  <section class="picks" style="display:block;padding-bottom:28px">${pair(...['g2','g3'].map(x=>`<h3 class="t">${G[x].title}</h3><p style="margin:0">${G[x].sum}</p>`),'지도 전하영 선생님','지도 홍지연 선생님')}</section>
  <div class="start"><button class="btn" type="button" data-go="both">수업 시작 →</button></div>
- <section class="homeinfo"><div><b>시간</b><span>2차시(45분 × 2) · 1차시 구상과 판 그리기, 2차시 찍기와 공유</span></div><div><b>장소와 준비물</b><span>2층 미술실 · 크롬북, 필기구 · 재료는 두 학년 공용</span></div><div><b>사용법</b><span>← → 키로 넘기기 · F 키 전체 화면 · 내용이 다르면 왼쪽은 2학년, 오른쪽은 3학년</span></div></section>`;
- setBody();
+ <section class="homeinfo"><div><b>시간</b><span>2차시(45분 × 2) · 1차시 구상과 판 그리기, 2차시 찍기와 공유</span></div><div><b>장소와 준비물</b><span>2층 미술실 · 크롬북, 필기구 · 재료는 두 학년 공용</span></div><div><b>사용법</b><span>← → 키로 넘기기 · F 키 전체 화면 · 내용이 다르면 왼쪽은 2학년, 오른쪽은 3학년</span></div></section></div></div></div>`;
+ setBody();topH();
 }
 function renderGrade(){
  SL=build();const s=SL[st.i];
  const toc=[1,2].map(p=>`<h3>${p}차시</h3>`+SL.map((x,i)=>x.p===p?`<button type="button" data-i="${i}" class="${i===st.i?'on':''}"><i>${i+1}</i>${x.n}</button>`:'').join('')).join('');
  app.innerHTML=`<div class="wrap"><nav class="toc" aria-label="수업 목차">${toc}</nav><div class="stage">
   <div class="nav"><button type="button" id="prev" ${st.i===0?'disabled':''}>← 이전</button><div class="prog"><i style="width:${(st.i+1)/SL.length*100}%"></i></div><span class="cnt">${st.i+1} / ${SL.length}</span><button type="button" id="exitfs" class="exitfs">전체 화면 끝</button><button type="button" id="next" ${st.i===SL.length-1?'disabled':''}>다음 →</button></div>
-  <article class="slide" aria-live="polite"><div class="meta">${chip('2·3학년 함께 · '+s.p+'차시',1)}${s.m?chip(s.m):''}</div>${s.h}</article></div></div>`;
+  <article class="slide" aria-live="polite"><div class="fitbox"><div class="fit"><div class="meta">${chip('2·3학년 함께 · '+s.p+'차시',1)}${s.m?chip(s.m):''}</div>${s.h}</div></div></article></div></div>`;
  setBody();updCk();paintClock();topH();
 }
-function topH(){const t=document.querySelector('.top');document.documentElement.style.setProperty('--toph',(t?t.offsetHeight:0)+'px')}
+function topH(){const t=document.querySelector('.top');document.documentElement.style.setProperty('--toph',(t?t.offsetHeight:0)+'px');fit()}
+/* 내용이 한 화면에 들어오는 가장 큰 크기를 찾아요 */
+function fit(){const f=document.querySelector('.fit');if(!f)return;const bx=f.parentElement,ar=bx.parentElement;f.style.zoom='';
+ if(innerWidth<=900)return;
+ const c=getComputedStyle(ar),h=ar.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom);
+ for(let z=1.5;z>=.4;z-=.02){f.style.zoom=z;if(bx.offsetHeight<=h&&bx.scrollWidth<=bx.clientWidth+1)break}}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fit());
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>fit());
 window.addEventListener('resize',topH);
 function render(){st.view==='home'?renderHome():renderGrade();window.scrollTo(0,0)}
 function go(v,i){st.view=v;st.i=i||0;document.body.classList.remove('tocopen');
@@ -457,13 +493,13 @@ document.addEventListener('click',e=>{
  if(t.id==='home'){go('home');return}
  if(t.id==='tocbtn'){document.body.classList.toggle('tocopen');return}
  if(t.id==='fs'){const d=document.documentElement;try{if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(()=>{})}catch(err){}document.body.classList.add('full');if(st.view==='home')go('both');return}
- if(t.id==='exitfs'){document.body.classList.remove('full');try{document.fullscreenElement&&document.exitFullscreen()}catch(err){}setBody();return}
+ if(t.id==='exitfs'){document.body.classList.remove('full');try{document.fullscreenElement&&document.exitFullscreen()}catch(err){}setBody();topH();return}
  if(t.id==='prev'&&st.i>0){go(st.view,st.i-1);return}
  if(t.id==='next'&&st.i<SL.length-1){go(st.view,st.i+1);return}
  if(t.closest('.toc')&&t.dataset.i){go(st.view,+t.dataset.i);return}
- if(t.classList.contains('opt')){const qz=t.closest('[data-quiz]').dataset.quiz;st.quiz[qz][t.dataset.q]=+t.dataset.o;renderGrade();
-  const el=document.querySelectorAll(`[data-quiz="${qz}"] .q`)[+t.dataset.q];if(el)el.scrollIntoView({block:'nearest'});return}
- if(t.dataset.reset){st.quiz[t.dataset.reset]={};renderGrade();return}
+ if(t.classList.contains('opt')){const qz=t.closest('[data-quiz]').dataset.quiz;st.quiz[qz][t.dataset.q]=+t.dataset.o;renderGrade();return}
+ if(t.dataset.qi){st.qi[t.closest('[data-quiz]').dataset.quiz]=+t.dataset.qi;renderGrade();return}
+ if(t.dataset.reset){st.quiz[t.dataset.reset]={};st.qi[t.dataset.reset]=0;renderGrade();return}
  if(t.dataset.copy!==undefined){const txt=t.dataset.copy;const lb=t.dataset.lb||(t.dataset.lb=t.textContent);const ok=()=>{t.textContent='복사됨';t.classList.add('done');setTimeout(()=>{t.textContent=lb;t.classList.remove('done')},1600)};
   try{navigator.clipboard.writeText(txt).then(ok,()=>{t.textContent='직접 선택해 복사'})}catch(err){t.textContent='직접 선택해 복사'}return}
 });
@@ -472,8 +508,8 @@ document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.active
  if(st.view!=='home'){if(['ArrowRight','PageDown'].includes(e.key)&&st.i<SL.length-1){e.preventDefault();go(st.view,st.i+1)}
   if(['ArrowLeft','PageUp'].includes(e.key)&&st.i>0){e.preventDefault();go(st.view,st.i-1)}}
  if(e.key==='f'||e.key==='F'){document.getElementById('fs').click()}
- if(e.key==='Escape'){document.body.classList.remove('full','tocopen');try{document.fullscreenElement&&document.exitFullscreen()}catch(err){}setBody()}});
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){document.body.classList.remove('full');setBody()}});
+ if(e.key==='Escape'){document.body.classList.remove('full','tocopen');try{document.fullscreenElement&&document.exitFullscreen()}catch(err){}setBody();topH()}});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){document.body.classList.remove('full');setBody()}topH()});
 window.addEventListener('hashchange',fromHash);
 fromHash();
 }
